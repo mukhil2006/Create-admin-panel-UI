@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omega | Premium Admin Control Panel</title>
+  <meta name="description" content="A premium, state-of-the-art admin control panel and analytics dashboard interface.">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon">Ω</div>
+          <span class="logo-text">OMEGA</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+          <!-- Chevron Left Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="nav-item">
+          <a class="nav-link active" data-view="dashboard" id="nav-dashboard">
+            <!-- Grid Layout Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span class="nav-text">Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-view="users" id="nav-users">
+            <!-- Users Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-text">User Management</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-view="analytics" id="nav-analytics">
+            <!-- Bar Chart Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            <span class="nav-text">Analytics</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-view="logs" id="nav-logs">
+            <!-- Terminal/Console Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <span class="nav-text">System Logs</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-view="settings" id="nav-settings">
+            <!-- Gear Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-text">Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-preview">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="profile-avatar" id="sidebarAvatar">
+          <div class="profile-info">
+            <span class="profile-name" id="sidebarName">Alexander Wright</span>
+            <span class="profile-role" id="sidebarRole">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN PANE -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h2 class="page-title" id="pageTitle">Dashboard</h2>
+          <div class="search-box">
+            <!-- Search Glass Icon -->
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Search operations..." id="globalSearch">
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <!-- Light/Dark Toggle -->
+          <button class="tool-btn" id="themeToggle" title="Toggle Theme">
+            <!-- Sun / Moon Icon will render dynamically -->
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Notification Dropdown Toggle -->
+          <button class="tool-btn" id="notificationToggle" title="View Alerts">
+            <span class="btn-badge"></span>
+            <!-- Bell Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+
+          <!-- Profile drop menu toggle -->
+          <div class="topbar-user" id="userMenuToggle">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="profile-avatar" id="topbarAvatar">
+            <span class="topbar-user-name" id="topbarName">Alexander</span>
+            <!-- Chevron Down Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <!-- NOTIFICATION DROPDOWN -->
+        <div class="dropdown-menu" id="notificationDropdown">
+          <div class="dropdown-header">Recent System Alerts</div>
+          <div class="dropdown-item">
+            <div class="timeline-dot security" style="width:8px; height:8px; margin-top: 4px;"></div>
+            <div>
+              <div class="dropdown-item-title">Brute-Force Warning</div>
+              <div class="dropdown-item-desc">5 failed SSH attempts detected from 198.51.100.74.</div>
+            </div>
+          </div>
+          <div class="dropdown-item">
+            <div class="timeline-dot system" style="width:8px; height:8px; margin-top: 4px;"></div>
+            <div>
+              <div class="dropdown-item-title">Disk Clean Completed</div>
+              <div class="dropdown-item-desc">Freed up 142MB of redis memory garbage objects.</div>
+            </div>
+          </div>
+          <div class="dropdown-item">
+            <div class="timeline-dot security" style="width:8px; height:8px; margin-top: 4px;"></div>
+            <div>
+              <div class="dropdown-item-title">Policy Violation</div>
+              <div class="dropdown-item-desc">Failed credentials key request from USR-004.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE DROPDOWN -->
+        <div class="dropdown-menu" id="profileDropdown" style="width: 200px;">
+          <div class="dropdown-header">Alexander Wright</div>
+          <a class="dropdown-item" id="menuGoSettings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; margin-top:2px;"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg>
+            <span>My Settings</span>
+          </a>
+          <a class="dropdown-item" href="#" onclick="alert('Session logged out (simulated).')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; margin-top:2px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span style="color:var(--error);">Log Out</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- VIEW AREA -->
+      <div class="content-wrapper">
+        
+        <!-- DASHBOARD VIEW -->
+        <section class="view-section active" id="dashboard-view">
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="glass-panel metric-card">
+              <div class="metric-header">
+                <span>ACTIVE AUDITED USERS</span>
+                <div class="metric-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px; height:18px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+              </div>
+              <div class="metric-value-container">
+                <span class="metric-value" id="valActiveUsers">--</span>
+                <span class="metric-badge trend-up" id="badgeActiveUsers">
+                  <!-- Up Arrow -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px; height:12px;"><polyline points="18 15 12 9 6 15"/></svg>
+                  <span class="metric-percent">+12.4%</span>
+                </span>
+              </div>
+              <div class="metric-card-glow"></div>
+            </div>
+
+            <div class="glass-panel metric-card">
+              <div class="metric-header">
+                <span>DAILY NEW SIGNUPS</span>
+                <div class="metric-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px; height:18px;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </div>
+              </div>
+              <div class="metric-value-container">
+                <span class="metric-value" id="valDailySignups">--</span>
+                <span class="metric-badge trend-up" id="badgeDailySignups">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px; height:12px;"><polyline points="18 15 12 9 6 15"/></svg>
+                  <span class="metric-percent">+8.2%</span>
+                </span>
+              </div>
+              <div class="metric-card-glow"></div>
+            </div>
+
+            <div class="glass-panel metric-card">
+              <div class="metric-header">
+                <span>SYSTEM CORE LOAD</span>
+                <div class="metric-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px; height:18px;"><circle cx="12" cy="12" r="10"/><meta name="icon" content="gauge"/><path d="M12 12L16 8"/></svg>
+                </div>
+              </div>
+              <div class="metric-value-container">
+                <span class="metric-value" id="valSystemLoad">--</span>
+                <span class="metric-badge trend-down" id="badgeSystemLoad">
+                  <!-- Down Arrow -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"/></svg>
+                  <span class="metric-percent">-2.1%</span>
+                </span>
+              </div>
+              <div class="metric-card-glow"></div>
+            </div>
+
+            <div class="glass-panel metric-card">
+              <div class="metric-header">
+                <span>ACTIVE ANOMALIES</span>
+                <div class="metric-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px; height:18px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+              </div>
+              <div class="metric-value-container">
+                <span class="metric-value" id="valActiveAlerts">--</span>
+                <span class="metric-badge trend-flat" id="badgeActiveAlerts">
+                  <span class="metric-percent">Stable</span>
+                </span>
+              </div>
+              <div class="metric-card-glow"></div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-grid">
+            <div class="glass-panel chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Traffic & Registrations</h3>
+                <div class="segmented-control">
+                  <button class="segmented-btn active" data-range="7d">7D</button>
+                  <button class="segmented-btn" data-range="30d">30D</button>
+                  <button class="segmented-btn" data-range="1y">1Y</button>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="overviewChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-panel chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">User Roles Share</h3>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="roleDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Bottom Section -->
+          <div class="dashboard-bottom-grid">
+            <!-- Activities Timeline -->
+            <div class="glass-panel recent-activity-card">
+              <div class="chart-header" style="margin-bottom: 12px;">
+                <h3 class="chart-title">Recent Systems Logins & Audits</h3>
+              </div>
+              <div class="timeline" id="recentActivitiesList">
+                <!-- Activities rendered by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Task List Widget -->
+            <div class="glass-panel todo-card">
+              <div class="chart-header" style="margin-bottom: 12px;">
+                <h3 class="chart-title">Operations Checklist</h3>
+              </div>
+              <div class="todo-list" id="todoListContainer">
+                <!-- Todo list items render here -->
+              </div>
+              <div class="todo-input-container">
+                <input type="text" placeholder="Add operational task..." id="todoInput">
+                <button class="btn-primary" style="padding: 8px 12px;" id="todoAddBtn">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- USER MANAGEMENT VIEW -->
+        <section class="view-section" id="users-view">
+          <div class="glass-panel" style="padding: 24px; display: flex; flex-direction: column; gap: 24px;">
+            <div class="actions-bar">
+              <div class="filters-group">
+                <input type="text" class="form-control" placeholder="Search user directory..." id="userSearchInput" style="max-width: 220px; font-size: 0.85rem; padding: 8px 12px;">
+                <select class="select-control" id="roleFilter">
+                  <option value="All">All Roles</option>
+                  <option value="Administrator">Administrator</option>
+                  <option value="Editor">Editor</option>
+                  <option value="Security Analyst">Security Analyst</option>
+                  <option value="Viewer">Viewer</option>
+                </select>
+                <select class="select-control" id="statusFilter">
+                  <option value="All">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Suspended">Suspended</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <button class="btn-primary" id="addUserBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Provision User</span>
+              </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>User Profile</th>
+                    <th>User ID</th>
+                    <th>Assigned Role</th>
+                    <th>Account Status</th>
+                    <th>Registration Date</th>
+                    <th>Permissions & Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="userTableBody">
+                  <!-- JS dynamically renders rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Pagination -->
+            <div class="pagination-container">
+              <span class="pagination-info" id="tablePaginationInfo">Showing 1-7 of 7 members</span>
+              <div class="pagination-controls">
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" disabled>Previous</button>
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS VIEW -->
+        <section class="view-section" id="analytics-view">
+          <div class="glass-panel" style="padding: 24px;">
+            <div class="chart-header">
+              <h3 class="chart-title">System Performance & Transactions</h3>
+              <button class="btn-primary" id="exportReportBtn">
+                <!-- Download SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Export Report</span>
+              </button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap:24px; margin-top:20px;">
+              <div style="height: 380px;">
+                <canvas id="analyticsConversionChart"></canvas>
+              </div>
+              <div style="display: flex; flex-direction: column; gap:16px; justify-content: center;">
+                <div class="glass-panel" style="padding: 16px; border-left: 4px solid var(--primary);">
+                  <div style="font-size: 0.8rem; color:var(--text-muted); font-weight:600;">AVERAGE API RESPONSE TIME</div>
+                  <div style="font-size: 1.75rem; font-weight:700; margin-top:4px;">18ms</div>
+                </div>
+                <div class="glass-panel" style="padding: 16px; border-left: 4px solid var(--success);">
+                  <div style="font-size: 0.8rem; color:var(--text-muted); font-weight:600;">SERVICE UPTIME PERCENTAGE</div>
+                  <div style="font-size: 1.75rem; font-weight:700; margin-top:4px;">99.98%</div>
+                </div>
+                <div class="glass-panel" style="padding: 16px; border-left: 4px solid var(--warning);">
+                  <div style="font-size: 0.8rem; color:var(--text-muted); font-weight:600;">MONTHLY DB WRITES CAPACITY</div>
+                  <div style="font-size: 1.75rem; font-weight:700; margin-top:4px;">82.6%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYSTEM LOGS VIEW -->
+        <section class="view-section" id="logs-view">
+          <div class="glass-panel" style="padding:24px; display: flex; flex-direction: column; gap: 20px;">
+            <div class="actions-bar" style="margin-bottom: 0;">
+              <div class="filters-group">
+                <select class="select-control" id="logLevelFilter">
+                  <option value="all">All Severity Levels</option>
+                  <option value="info">INFO Only</option>
+                  <option value="warning">WARNING Only</option>
+                  <option value="error">ERROR Only</option>
+                </select>
+                <button class="btn-secondary" style="padding: 8px 12px; font-size: 0.85rem;" id="clearConsoleBtn">Clear Console</button>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Real-time Stream:</span>
+                <label class="switch">
+                  <input type="checkbox" id="streamLogsToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Terminal block -->
+            <div class="terminal-card">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <span class="terminal-dot-ctrl close"></span>
+                  <span class="terminal-dot-ctrl minimize"></span>
+                  <span class="terminal-dot-ctrl maximize"></span>
+                </div>
+                <div class="terminal-title">omega-cluster-sys-node01.log</div>
+                <div class="terminal-status">
+                  <span class="terminal-pulse" id="logTerminalPulse"></span>
+                  <span id="logStatusText">STREAMING</span>
+                </div>
+              </div>
+              <!-- Log console screen -->
+              <div class="terminal-console" id="terminalConsole">
+                <!-- Log entries streaming -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view-section" id="settings-view">
+          <div class="settings-grid">
+            <div class="glass-panel" style="padding: 24px; height: fit-content;">
+              <nav class="settings-nav">
+                <button class="settings-nav-btn active" data-target="profile-settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>My Profile</span>
+                </button>
+                <button class="settings-nav-btn" data-target="appearance-settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg>
+                  <span>Visual Theme</span>
+                </button>
+                <button class="settings-nav-btn" data-target="system-settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><rect width="20" height="8" x="2" y="3" rx="2" ry="2"/><rect width="20" height="8" x="2" y="13" rx="2" ry="2"/><line x1="6" x2="6" y1="7" y2="7"/><line x1="6" x2="6" y1="17" y2="17"/></svg>
+                  <span>Core System</span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- PROFILE SETTINGS CARD -->
+            <div class="glass-panel settings-card" id="profile-settings">
+              <h3 style="margin-bottom: 24px; font-weight: 700;">Account Profile Details</h3>
+              <form id="profileForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="profileInputName" value="Alexander Wright">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="profileInputEmail" value="alexander.w@omega.dev">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">System Role Access</label>
+                    <input type="text" class="form-control" value="Administrator" disabled style="opacity: 0.6; cursor: not-allowed;">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Admin Avatar URL</label>
+                    <input type="text" class="form-control" id="profileInputAvatar" value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80">
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 12px;">Save Profile Changes</button>
+              </form>
+            </div>
+
+            <!-- APPEARANCE SETTINGS CARD -->
+            <div class="glass-panel settings-card" id="appearance-settings" style="display: none;">
+              <h3 style="margin-bottom: 24px; font-weight: 700;">Appearance & Customization</h3>
+              
+              <div class="form-group">
+                <label class="form-label" style="margin-bottom: 12px;">System Accent Color</label>
+                <div class="accent-picker">
+                  <div class="accent-bubble blue active" data-accent="blue" title="Sky Blue"></div>
+                  <div class="accent-bubble emerald" data-accent="emerald" title="Emerald Green"></div>
+                  <div class="accent-bubble purple" data-accent="purple" title="Royal Purple"></div>
+                  <div class="accent-bubble rose" data-accent="rose" title="Sunset Rose"></div>
+                  <div class="accent-bubble amber" data-accent="amber" title="Golden Amber"></div>
+                </div>
+              </div>
+
+              <div class="switch-group" style="margin-top: 24px;">
+                <div class="switch-details">
+                  <span class="switch-title">Contrast Enhancer</span>
+                  <span class="switch-desc">Boost border intensities and font-weights for high visibility environments.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="contrastToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="switch-group">
+                <div class="switch-details">
+                  <span class="switch-title">Motion Blur FX</span>
+                  <span class="switch-desc">Enable smooth animated views, modals overlays, and loading spinners.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="motionToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- CORE SYSTEM SETTINGS CARD -->
+            <div class="glass-panel settings-card" id="system-settings" style="display: none;">
+              <h3 style="margin-bottom: 24px; font-weight: 700;">Cluster Node Configuration</h3>
+
+              <div class="switch-group">
+                <div class="switch-details">
+                  <span class="switch-title">Global Maintenance State</span>
+                  <span class="switch-desc">Redirect frontend API traffic to cluster maintenance holding portals.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="maintenanceToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="switch-group">
+                <div class="switch-details">
+                  <span class="switch-title">Daily SMTP Email Dispatches</span>
+                  <span class="switch-desc">Send summary audit digests directly to security group members.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="smtpToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="form-group" style="margin-top: 24px;">
+                <label class="form-label">Cluster Credentials Key</label>
+                <div class="api-key-box">
+                  <div class="api-key-display">
+                    <span id="apiKeyDisplay">••••••••••••••••••••••••••••••••</span>
+                    <!-- Key Toggle Icon -->
+                    <button id="toggleApiKeyBtn" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.75rem;">SHOW</button>
+                  </div>
+                  <button class="btn-secondary" id="rotateApiKeyBtn" style="font-size: 0.8rem;">Rotate</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD / PROVISION USER MODAL -->
+  <div class="modal-overlay" id="addUserModal">
+    <div class="glass-panel modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Provision New Member</h3>
+        <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="addUserForm">
+        <input type="hidden" id="modalUserId">
+        <div class="form-group">
+          <label class="form-label" for="userName">Full Name</label>
+          <input type="text" class="form-control" id="userName" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userEmail">Email Address</label>
+          <input type="email" class="form-control" id="userEmail" required placeholder="jane.d@omega.dev">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="userRole">Access Permission Role</label>
+            <select class="form-control" id="userRole">
+              <option value="Viewer">Viewer</option>
+              <option value="Editor">Editor</option>
+              <option value="Security Analyst">Security Analyst</option>
+              <option value="Administrator">Administrator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="userStatus">Status Condition</label>
+            <select class="form-control" id="userStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveUserBtn">Add Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div class="modal-overlay" id="deleteConfirmModal">
+    <div class="glass-panel modal-card" style="width: 400px; padding: 24px;">
+      <h3 style="margin-bottom: 12px; font-weight: 700; color:var(--error);">Confirm User Revocation</h3>
+      <p style="font-size: 0.9rem; color:var(--text-muted); line-height: 1.5;" id="deleteConfirmMessage">Are you sure you want to suspend/revoke access for this user profile? This action logs active tokens out.</p>
+      <div class="modal-footer">
+        <button class="btn-secondary" style="padding: 6px 14px;" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn-primary" style="background-color: var(--error); box-shadow: 0 4px 10px var(--error-glow); padding: 6px 14px;" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JS Modules -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
